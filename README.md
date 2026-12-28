@@ -1,1 +1,47 @@
-# geo-frontend
+# React + TypeScript GIS starter
+
+A minimal foundation for learning to build a React web GIS, one step at a time.
+
+## Step 1: Run the React + TypeScript foundation
+
+The app is built with Vite. Its starting point is `src/main.tsx`, which mounts
+the React app from `src/App.tsx`.
+
+```sh
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite. This is a plain React starter screen; no GIS
+library or map is installed yet.
+
+## Step 2: Add the map engine
+
+For this project, start with **OpenLayers**. It supports raster and vector
+layers, common GIS formats such as GeoJSON, map interactions, and projections.
+Install only the core package for the next step:
+
+```sh
+npm install ol
+```
+
+Then create the map in a React component using a `useEffect` and a referenced
+HTML element. OpenLayers manages the map itself; React manages the surrounding
+UI.
+
+Useful additions once the basic map works:
+
+- **`@turf/turf`** — client-side geometry operations such as buffers,
+  intersections, and measurements.
+- **`proj4`** — define and transform additional coordinate reference systems
+  when the built-in projections are not enough.
+
+Add these only when the app needs those capabilities. OpenLayers documentation:
+https://openlayers.org/doc/
+
+## Available scripts
+
+- `npm run dev` — start the development server.
+- `npm run build` — type-check and create a production build.
+- `npm run lint` — check the source with Oxlint.
+- `npm run preview` — preview the production build locally.
