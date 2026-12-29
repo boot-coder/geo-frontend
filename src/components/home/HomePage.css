@@ -78,6 +78,11 @@
   color: #d4e5a1;
 }
 
+.signed-in-label {
+  color: #d4e5a1;
+  font-size: 11px;
+}
+
 .button {
   display: inline-flex;
   min-height: 47px;

@@ -1,4 +1,6 @@
 import { useState, type FormEvent } from 'react'
+import { Link } from 'react-router-dom'
+import { useAuth } from '../../features/auth/useAuth'
 import './HomePage.css'
 
 const slides = [
@@ -115,6 +117,7 @@ function Brand() {
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const { session } = useAuth()
 
   return (
     <header className="site-header">
@@ -129,6 +132,13 @@ function Header() {
           <a href="#services" onClick={() => setMenuOpen(false)}>Services</a>
           <a href="#team" onClick={() => setMenuOpen(false)}>Team</a>
           <a href="#plans" onClick={() => setMenuOpen(false)}>Subscriptions</a>
+          {session ? (
+            <span className="signed-in-label" title={session.user.email}>
+              Signed in
+            </span>
+          ) : (
+            <Link to="/login" onClick={() => setMenuOpen(false)}>Log in</Link>
+          )}
         </nav>
         <button
           className="menu-toggle"

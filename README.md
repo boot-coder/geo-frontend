@@ -47,6 +47,13 @@ https://openlayers.org/doc/
 The registration, login, and current-user API contract is documented in
 [docs/auth-api-contract.md](docs/auth-api-contract.md).
 
+The login screen is available at `/login` and sends credentials to
+`POST /auth/login`, then loads the current user from `GET /auth/me`. If the API
+runs on a different origin, set `VITE_API_BASE_URL` to its base URL (for
+example, `http://localhost:8000`). The access token is kept in memory only;
+there is no refresh-token support yet, so reloading the page signs the user
+out.
+
 ## Available scripts
 
 - `npm run dev` — start the development server.
