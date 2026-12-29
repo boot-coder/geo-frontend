@@ -12,8 +12,11 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. This is a plain React starter screen; no GIS
-library or map is installed yet.
+Open the local URL printed by Vite. The current screen is a sample GIS product
+homepage with example product, service, team, subscription, and contact
+sections. The slider and navigation work in the frontend, but the contact form
+and subscription options are demo-only. No GIS library or interactive map is
+installed yet.
 
 ## Step 2: Add the map engine
 

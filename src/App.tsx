@@ -1,5 +1,7 @@
+import HomePage from './components/home/HomePage'
+
 function App() {
-  return null
+  return <HomePage />
 }
 
 export default App
