@@ -39,6 +39,11 @@ Useful additions once the basic map works:
 Add these only when the app needs those capabilities. OpenLayers documentation:
 https://openlayers.org/doc/
 
+## Authentication API
+
+The registration, login, and current-user API contract is documented in
+[docs/auth-api-contract.md](docs/auth-api-contract.md).
+
 ## Available scripts
 
 - `npm run dev` — start the development server.
