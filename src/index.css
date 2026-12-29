@@ -28,6 +28,20 @@ html {
   min-height: 100vh;
 }
 
+.feature-unavailable {
+  display: grid;
+  min-height: 100vh;
+  place-content: center;
+  padding: 24px;
+  color: #536258;
+  font-size: 15px;
+  text-align: center;
+}
+
+.feature-unavailable p {
+  margin: 0;
+}
+
 button,
 input,
 textarea {

@@ -54,6 +54,25 @@ example, `http://localhost:8000`). The access token is kept in memory only;
 there is no refresh-token support yet, so reloading the page signs the user
 out.
 
+## App configuration
+
+Copy `.env.example` to `.env.local` and adjust the URLs and flags for your
+environment. `src/config/appConfig.ts` validates and exposes these settings to
+the app. Vite variables prefixed with `VITE_` are public in the browser; never
+put passwords, signing keys, or other secrets in them.
+
+Existing home and login pages are enabled by default. Registration, dashboard,
+and dashboard map/layers/analysis flags are off until those features are ready.
+Feature flags only control frontend visibility and routing; the backend must
+still enforce authentication and authorization.
+
+## Localization
+
+The app currently starts in English. UI translations live in
+`src/i18n/locales/en.ts`, and `src/i18n/index.ts` configures the default,
+fallback, and supported locales from `src/config/appConfig.ts`. Add a locale
+resource and include its code in `supportedLocales` when translations are ready.
+
 ## Available scripts
 
 - `npm run dev` — start the development server.

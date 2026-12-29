@@ -1,3 +1,6 @@
+import { appConfig } from '../../config/appConfig'
+import i18n from '../../i18n'
+
 export interface AuthenticatedUser {
   id: number
   email: string
@@ -15,7 +18,11 @@ interface LoginResponse {
   expires_in: number
 }
 
-const apiBaseUrl = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/+$/, '')
+const apiBaseUrl = appConfig.urls.apiBaseUrl
+
+function getRequestLocale(): string {
+  return i18n.resolvedLanguage ?? appConfig.localization.defaultLocale
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
@@ -27,9 +34,7 @@ async function requestJson(path: string, init?: RequestInit): Promise<unknown> {
   try {
     response = await fetch(`${apiBaseUrl}${path}`, init)
   } catch {
-    throw new Error(
-      'Could not reach the authentication API. Check that the backend is running and VITE_API_BASE_URL is set correctly.',
-    )
+    throw new Error(i18n.t('errors.apiUnavailable'))
   }
 
   let payload: unknown
@@ -37,13 +42,15 @@ async function requestJson(path: string, init?: RequestInit): Promise<unknown> {
   try {
     payload = await response.json()
   } catch {
-    throw new Error('The authentication API returned an invalid response.')
+    throw new Error(i18n.t('errors.invalidApiResponse'))
   }
 
   if (!response.ok) {
     const error = isRecord(payload) && isRecord(payload.error) ? payload.error : null
     const message = error && typeof error.message === 'string' ? error.message : null
-    throw new Error(message ?? `Authentication request failed (${response.status}).`)
+    throw new Error(
+      message ?? i18n.t('errors.requestFailed', { status: response.status }),
+    )
   }
 
   return payload
@@ -51,7 +58,7 @@ async function requestJson(path: string, init?: RequestInit): Promise<unknown> {
 
 function parseLoginResponse(payload: unknown): LoginResponse {
   if (!isRecord(payload)) {
-    throw new Error('The login API response is missing required fields.')
+    throw new Error(i18n.t('errors.loginResponseInvalid'))
   }
 
   const { access_token, token_type, expires_in } = payload
@@ -63,7 +70,7 @@ function parseLoginResponse(payload: unknown): LoginResponse {
     !Number.isFinite(expires_in) ||
     expires_in <= 0
   ) {
-    throw new Error('The login API response is missing required fields.')
+    throw new Error(i18n.t('errors.loginResponseInvalid'))
   }
 
   return { access_token, token_type, expires_in }
@@ -75,7 +82,7 @@ function parseUser(payload: unknown): AuthenticatedUser {
     typeof payload.id !== 'number' ||
     typeof payload.email !== 'string'
   ) {
-    throw new Error('The current-user API response is missing required fields.')
+    throw new Error(i18n.t('errors.currentUserResponseInvalid'))
   }
 
   return { id: payload.id, email: payload.email }
@@ -84,13 +91,19 @@ function parseUser(payload: unknown): AuthenticatedUser {
 export async function signIn(email: string, password: string): Promise<AuthSession> {
   const loginPayload = await requestJson('/auth/login', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept-Language': getRequestLocale(),
+    },
     body: JSON.stringify({ email, password }),
   })
   const loginResponse = parseLoginResponse(loginPayload)
 
   const userPayload = await requestJson('/auth/me', {
-    headers: { Authorization: `Bearer ${loginResponse.access_token}` },
+    headers: {
+      Authorization: `Bearer ${loginResponse.access_token}`,
+      'Accept-Language': getRequestLocale(),
+    },
   })
 
   return {

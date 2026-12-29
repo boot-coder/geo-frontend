@@ -1,9 +1,11 @@
 import { useState, type FormEvent } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import { useAuth } from './useAuth'
 import './LoginPage.css'
 
 function LoginPage() {
+  const { t } = useTranslation()
   const { session, signIn } = useAuth()
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
@@ -27,7 +29,7 @@ function LoginPage() {
       setErrorMessage(
         error instanceof Error
           ? error.message
-          : 'Sign in failed. Please try again.',
+          : t('login.requestFailed'),
       )
     } finally {
       setIsSubmitting(false)
@@ -37,17 +39,18 @@ function LoginPage() {
   return (
     <main className="login-page">
       <aside className="login-aside">
-        <Link className="login-brand" to="/" aria-label="GeoAI home">
+        <Link
+          className="login-brand"
+          to="/"
+          aria-label={t('common.homeAriaLabel', { brand: t('common.brandName') })}
+        >
           <span className="login-brand-mark" aria-hidden="true">G</span>
-          <span>GeoAI</span>
+          <span>{t('common.brandName')}</span>
         </Link>
         <div className="login-aside-copy">
-          <p className="login-eyebrow">YOUR WORLD, IN CONTEXT</p>
-          <h1>Good to have you back.</h1>
-          <p>
-            Sign in to return to your maps, projects, and the places you&apos;re
-            exploring.
-          </p>
+          <p className="login-eyebrow">{t('login.eyebrow')}</p>
+          <h1>{t('login.asideTitle')}</h1>
+          <p>{t('login.asideDescription')}</p>
         </div>
         <div className="login-map-art" aria-hidden="true">
           <svg viewBox="0 0 480 320" fill="none">
@@ -68,22 +71,20 @@ function LoginPage() {
             <path d="M436-20c-15 59-21 115-22 171-1 56 20 111 51 167" />
           </svg>
           <span className="login-map-marker">⌖</span>
-          <span className="login-map-label">YOUR MAPS, READY WHEN YOU ARE</span>
+          <span className="login-map-label">{t('login.mapLabel')}</span>
         </div>
-        <p className="login-aside-foot">SPATIAL TOOLS FOR A CHANGING WORLD</p>
+        <p className="login-aside-foot">{t('login.asideFoot')}</p>
       </aside>
 
       <section className="login-content" aria-labelledby="login-heading">
         <div className="login-form-wrap">
-          <Link className="login-back-link" to="/">← Back to home</Link>
-          <p className="login-eyebrow login-eyebrow-dark">WELCOME BACK</p>
-          <h2 id="login-heading">Sign in to GeoAI</h2>
-          <p className="login-intro">
-            Use your account email and password to continue.
-          </p>
+          <Link className="login-back-link" to="/">{t('common.backToHome')}</Link>
+          <p className="login-eyebrow login-eyebrow-dark">{t('login.welcome')}</p>
+          <h2 id="login-heading">{t('login.title')}</h2>
+          <p className="login-intro">{t('login.description')}</p>
 
           <form className="login-form" onSubmit={handleSubmit}>
-            <label htmlFor="login-email">Email address</label>
+            <label htmlFor="login-email">{t('login.email')}</label>
             <input
               id="login-email"
               name="email"
@@ -91,12 +92,12 @@ function LoginPage() {
               autoComplete="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              placeholder="you@example.com"
+              placeholder={t('login.emailPlaceholder')}
               required
             />
 
             <div className="password-label-row">
-              <label htmlFor="login-password">Password</label>
+              <label htmlFor="login-password">{t('login.password')}</label>
             </div>
             <input
               id="login-password"
@@ -105,7 +106,7 @@ function LoginPage() {
               autoComplete="current-password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              placeholder="Enter your password"
+              placeholder={t('login.passwordPlaceholder')}
               required
             />
 
@@ -114,18 +115,13 @@ function LoginPage() {
             )}
 
             <button className="login-submit" type="submit" disabled={isSubmitting}>
-              {isSubmitting ? 'Signing in…' : 'Sign in'}
+              {isSubmitting ? t('login.submitting') : t('login.submit')}
               {!isSubmitting && <span aria-hidden="true">→</span>}
             </button>
           </form>
 
-          <p className="login-session-note">
-            Your access token stays in memory and expires after 15 minutes.
-            Signing in again will be needed after a page reload.
-          </p>
-          <p className="login-register-note">
-            Need an account? The registration page will be added next.
-          </p>
+          <p className="login-session-note">{t('login.sessionNote')}</p>
+          <p className="login-register-note">{t('login.registrationNote')}</p>
         </div>
       </section>
     </main>
