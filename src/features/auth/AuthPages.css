@@ -281,6 +281,68 @@
   text-align: center;
 }
 
+.login-register-note a {
+  color: #35664a;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-register-note a:hover {
+  text-decoration: underline;
+}
+
+.register-page .login-aside-copy {
+  margin-top: clamp(55px, 11vh, 115px);
+}
+
+.register-page .login-back-link {
+  margin-bottom: 32px;
+}
+
+.register-page .login-intro {
+  margin-bottom: 18px;
+}
+
+.register-page .login-form {
+  gap: 7px;
+}
+
+.register-page .login-form input {
+  height: 42px;
+  margin-bottom: 6px;
+}
+
+.register-password-hint {
+  margin: -4px 0 5px;
+  color: #849086;
+  font-size: 9px;
+}
+
+.register-page .login-register-note {
+  margin-top: 17px;
+  padding-top: 14px;
+}
+
+.register-page .login-register-note a {
+  color: #35664a;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-page .login-register-note a:hover {
+  text-decoration: underline;
+}
+
+.registration-success-note {
+  margin: -12px 0 19px;
+  color: #78837a;
+  font-size: 11px;
+}
+
+.registration-success-link {
+  text-decoration: none;
+}
+
 @media (max-width: 760px) {
   .login-page {
     grid-template-columns: 1fr;
@@ -297,6 +359,10 @@
 
   .login-back-link {
     margin-bottom: 55px;
+  }
+
+  .register-page .login-back-link {
+    margin-bottom: 32px;
   }
 }
 

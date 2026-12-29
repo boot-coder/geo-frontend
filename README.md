@@ -47,7 +47,8 @@ https://openlayers.org/doc/
 The registration, login, and current-user API contract is documented in
 [docs/auth-api-contract.md](docs/auth-api-contract.md).
 
-The login screen is available at `/login` and sends credentials to
+The registration screen is available at `/register` and posts to
+`POST /auth/register`. The login screen at `/login` sends credentials to
 `POST /auth/login`, then loads the current user from `GET /auth/me`. If the API
 runs on a different origin, set `VITE_API_BASE_URL` to its base URL (for
 example, `http://localhost:8000`). The access token is kept in memory only;
@@ -61,7 +62,7 @@ environment. `src/config/appConfig.ts` validates and exposes these settings to
 the app. Vite variables prefixed with `VITE_` are public in the browser; never
 put passwords, signing keys, or other secrets in them.
 
-Existing home and login pages are enabled by default. Registration, dashboard,
+Existing home, login, and registration pages are enabled by default. Dashboard
 and dashboard map/layers/analysis flags are off until those features are ready.
 Feature flags only control frontend visibility and routing; the backend must
 still enforce authentication and authorization.

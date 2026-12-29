@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
+import { appConfig } from '../../config/appConfig'
 import { useAuth } from './useAuth'
-import './LoginPage.css'
+import './AuthPages.css'
 
 function LoginPage() {
   const { t } = useTranslation()
@@ -121,7 +122,16 @@ function LoginPage() {
           </form>
 
           <p className="login-session-note">{t('login.sessionNote')}</p>
-          <p className="login-register-note">{t('login.registrationNote')}</p>
+          <p className="login-register-note">
+            {appConfig.features.registration ? (
+              <>
+                {t('login.registrationPrompt')}{' '}
+                <Link to="/register">{t('login.registrationAction')}</Link>
+              </>
+            ) : (
+              t('login.registrationNote')
+            )}
+          </p>
         </div>
       </section>
     </main>

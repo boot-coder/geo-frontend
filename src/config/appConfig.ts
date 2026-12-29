@@ -33,7 +33,7 @@ export const appConfig = {
     registration: readFeatureFlag(
       'VITE_FEATURE_REGISTRATION',
       import.meta.env.VITE_FEATURE_REGISTRATION,
-      false,
+      true,
     ),
     dashboard: {
       enabled: readFeatureFlag(

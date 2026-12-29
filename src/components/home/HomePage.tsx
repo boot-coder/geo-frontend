@@ -84,6 +84,11 @@ function Header() {
           ) : appConfig.features.login ? (
             <Link to="/login" onClick={() => setMenuOpen(false)}>{t('navigation.login')}</Link>
           ) : null}
+          {!session && appConfig.features.registration && (
+            <Link to="/register" onClick={() => setMenuOpen(false)}>
+              {t('navigation.register')}
+            </Link>
+          )}
         </nav>
         <button
           className="menu-toggle"

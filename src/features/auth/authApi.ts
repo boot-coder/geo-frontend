@@ -28,7 +28,11 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null
 }
 
-async function requestJson(path: string, init?: RequestInit): Promise<unknown> {
+async function requestJson(
+  path: string,
+  init?: RequestInit,
+  expectedStatus = 200,
+): Promise<unknown> {
   let response: Response
 
   try {
@@ -50,6 +54,12 @@ async function requestJson(path: string, init?: RequestInit): Promise<unknown> {
     const message = error && typeof error.message === 'string' ? error.message : null
     throw new Error(
       message ?? i18n.t('errors.requestFailed', { status: response.status }),
+    )
+  }
+
+  if (response.status !== expectedStatus) {
+    throw new Error(
+      i18n.t('errors.unexpectedStatus', { status: response.status }),
     )
   }
 
@@ -86,6 +96,26 @@ function parseUser(payload: unknown): AuthenticatedUser {
   }
 
   return { id: payload.id, email: payload.email }
+}
+
+export async function register(
+  email: string,
+  password: string,
+): Promise<AuthenticatedUser> {
+  const payload = await requestJson(
+    '/auth/register',
+    {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept-Language': getRequestLocale(),
+      },
+      body: JSON.stringify({ email, password }),
+    },
+    201,
+  )
+
+  return parseUser(payload)
 }
 
 export async function signIn(email: string, password: string): Promise<AuthSession> {

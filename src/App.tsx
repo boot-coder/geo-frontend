@@ -5,6 +5,7 @@ import HomePage from './components/home/HomePage'
 import { appConfig } from './config/appConfig'
 import { AuthProvider } from './features/auth/AuthProvider'
 import LoginPage from './features/auth/LoginPage'
+import RegistrationPage from './features/auth/RegistrationPage'
 
 function FeatureUnavailable() {
   const { t } = useTranslation()
@@ -28,6 +29,16 @@ function App() {
           <Route
             path="/login"
             element={appConfig.features.login ? <LoginPage /> : <FeatureUnavailable />}
+          />
+          <Route
+            path="/register"
+            element={
+              appConfig.features.registration ? (
+                <RegistrationPage />
+              ) : (
+                <FeatureUnavailable />
+              )
+            }
           />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
